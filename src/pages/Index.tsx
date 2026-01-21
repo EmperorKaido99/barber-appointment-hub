@@ -4,6 +4,8 @@ import ServiceCard from "@/components/ServiceCard";
 import BookingModal from "@/components/BookingModal";
 import Gallery from "@/components/Gallery";
 import Footer from "@/components/Footer";
+import ScrollReveal from "@/components/ScrollReveal";
+import AnimatedText from "@/components/AnimatedText";
 import barberHero from "@/assets/barber-hero.png";
 import { Scissors, Clock, MapPin, Star, ArrowDown, Home } from "lucide-react";
 import { useCuttingEffect } from "@/hooks/useCuttingEffect";
@@ -65,7 +67,7 @@ const Index = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background overflow-x-hidden">
       <Header />
 
       {/* Hero Section */}
@@ -87,52 +89,69 @@ const Index = () => {
         {/* Content */}
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-2xl">
-            <span className="inline-block text-accent text-sm font-semibold uppercase tracking-widest mb-4 opacity-0 animate-fade-in-up">
-              Cape Town • Est. 2024
-            </span>
-            <h1 className="font-display text-5xl md:text-7xl font-bold text-foreground leading-tight opacity-0 animate-fade-in-up stagger-1">
-              RJA Cuts
-            </h1>
-            <p className="text-xl md:text-2xl text-accent font-display italic mt-2 opacity-0 animate-fade-in-up stagger-2">
-              The Look of a Gentleman
-            </p>
-            <p className="text-muted-foreground text-lg mt-6 max-w-lg opacity-0 animate-fade-in-up stagger-3">
-              Experience premium grooming services with precision cuts and a relaxing atmosphere. Where every haircut is a masterpiece.
-            </p>
+            <ScrollReveal animation="fade-up" delay={0.1}>
+              <span className="inline-block text-accent text-sm font-semibold uppercase tracking-widest mb-4">
+                Cape Town • Est. 2024
+              </span>
+            </ScrollReveal>
+            
+            <AnimatedText
+              text="RJA Cuts"
+              as="h1"
+              className="font-display text-5xl md:text-7xl font-bold text-foreground leading-tight"
+              animation="letters"
+              staggerDelay={0.03}
+            />
+            
+            <ScrollReveal animation="fade-up" delay={0.4}>
+              <p className="text-xl md:text-2xl text-accent font-display italic mt-2">
+                The Look of a Gentleman
+              </p>
+            </ScrollReveal>
+            
+            <ScrollReveal animation="fade-up" delay={0.5}>
+              <p className="text-muted-foreground text-lg mt-6 max-w-lg">
+                Experience premium grooming services with precision cuts and a relaxing atmosphere. Where every haircut is a masterpiece.
+              </p>
+            </ScrollReveal>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 mt-8 opacity-0 animate-fade-in-up stagger-4">
-              <a
-                href="#services"
-                onClick={handleHeroBookClick}
-                className="relative gradient-accent text-primary-foreground px-8 py-4 rounded-full font-semibold text-lg uppercase tracking-wide btn-glow transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 overflow-hidden cutting-effect"
-              >
-                <Scissors className="h-5 w-5" />
-                <span className="relative z-10">Book Now</span>
-              </a>
-              <a
-                href="#gallery"
-                className="glass-effect text-foreground px-8 py-4 rounded-full font-semibold text-lg uppercase tracking-wide transition-all duration-300 hover:bg-white/10 hover:scale-105 flex items-center justify-center gap-2"
-              >
-                View Work
-              </a>
-            </div>
+            <ScrollReveal animation="fade-up" delay={0.6}>
+              <div className="flex flex-col sm:flex-row gap-4 mt-8">
+                <a
+                  href="#services"
+                  onClick={handleHeroBookClick}
+                  className="relative gradient-accent text-primary-foreground px-8 py-4 rounded-full font-semibold text-lg uppercase tracking-wide btn-glow transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 overflow-hidden cutting-effect"
+                >
+                  <Scissors className="h-5 w-5" />
+                  <span className="relative z-10">Book Now</span>
+                </a>
+                <a
+                  href="#gallery"
+                  className="glass-effect text-foreground px-8 py-4 rounded-full font-semibold text-lg uppercase tracking-wide transition-all duration-300 hover:bg-white/10 hover:scale-105 flex items-center justify-center gap-2"
+                >
+                  View Work
+                </a>
+              </div>
+            </ScrollReveal>
 
             {/* Quick Stats */}
-            <div className="flex flex-wrap gap-6 mt-12 opacity-0 animate-fade-in-up stagger-5">
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Star className="h-5 w-5 text-accent" />
-                <span>5.0 Rating</span>
+            <ScrollReveal animation="fade-up" delay={0.7}>
+              <div className="flex flex-wrap gap-6 mt-12">
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <Star className="h-5 w-5 text-accent" />
+                  <span>5.0 Rating</span>
+                </div>
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <Clock className="h-5 w-5 text-accent" />
+                  <span>Mon-Sat Open</span>
+                </div>
+                <div className="flex items-center gap-2 text-muted-foreground">
+                  <MapPin className="h-5 w-5 text-accent" />
+                  <span>Cape Town</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <Clock className="h-5 w-5 text-accent" />
-                <span>Mon-Sat Open</span>
-              </div>
-              <div className="flex items-center gap-2 text-muted-foreground">
-                <MapPin className="h-5 w-5 text-accent" />
-                <span>Cape Town</span>
-              </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
 
@@ -149,38 +168,51 @@ const Index = () => {
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-20 bg-card/50">
+      <section id="services" className="py-20 bg-card/50 overflow-hidden">
         <div className="container mx-auto px-4">
           {/* Section Header */}
-          <div className="text-center mb-12 opacity-0 animate-fade-in-up">
-            <span className="text-accent text-sm font-semibold uppercase tracking-widest">
-              Premium Experience
-            </span>
-            <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mt-2">
-              Our Services
-            </h2>
-            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-              From classic cuts to premium styling, we offer a range of services tailored to the modern gentleman.
-            </p>
+          <div className="text-center mb-12">
+            <ScrollReveal animation="fade-down">
+              <span className="text-accent text-sm font-semibold uppercase tracking-widest">
+                Premium Experience
+              </span>
+            </ScrollReveal>
+            <AnimatedText
+              text="Our Services"
+              as="h2"
+              className="font-display text-4xl md:text-5xl font-bold text-foreground mt-2"
+              animation="words"
+              staggerDelay={0.15}
+            />
+            <ScrollReveal animation="blur-in" delay={0.3}>
+              <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+                From classic cuts to premium styling, we offer a range of services tailored to the modern gentleman.
+              </p>
+            </ScrollReveal>
           </div>
 
           {/* Services Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {services.map((service, index) => (
-              <ServiceCard
+              <ScrollReveal
                 key={service.name}
-                {...service}
-                onBook={() => handleBookService(service)}
-                delay={index * 100}
-              />
+                animation={index % 2 === 0 ? "fade-right" : "fade-left"}
+                delay={index * 0.1}
+              >
+                <ServiceCard
+                  {...service}
+                  onBook={() => handleBookService(service)}
+                  delay={0}
+                />
+              </ScrollReveal>
             ))}
           </div>
 
           {/* House Calls Banner */}
-          <div className="mt-12 max-w-3xl mx-auto opacity-0 animate-fade-in-up" style={{ animationDelay: "600ms" }}>
+          <ScrollReveal animation="zoom-in" delay={0.2} className="mt-12 max-w-3xl mx-auto">
             <div className="gradient-card rounded-2xl p-6 md:p-8 border border-primary/30 shadow-glow">
               <div className="flex flex-col md:flex-row items-center gap-6">
-                <div className="w-16 h-16 rounded-full gradient-accent flex items-center justify-center flex-shrink-0">
+                <div className="w-16 h-16 rounded-full gradient-accent flex items-center justify-center flex-shrink-0 animate-pulse-subtle">
                   <Home className="h-8 w-8 text-primary-foreground" />
                 </div>
                 <div className="text-center md:text-left flex-1">
@@ -196,13 +228,13 @@ const Index = () => {
                 </div>
                 <a
                   href="#contact"
-                  className="glass-effect text-foreground px-6 py-3 rounded-full font-semibold uppercase tracking-wide transition-all duration-300 hover:bg-white/10 flex-shrink-0"
+                  className="glass-effect text-foreground px-6 py-3 rounded-full font-semibold uppercase tracking-wide transition-all duration-300 hover:bg-white/10 hover:scale-105 flex-shrink-0"
                 >
                   Contact Us
                 </a>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
