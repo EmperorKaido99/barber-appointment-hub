@@ -1,5 +1,5 @@
 import logo from "@/assets/logo.png";
-import { MapPin, Phone, Mail, Clock, Instagram, Facebook } from "lucide-react";
+import { MapPin, Phone, Mail, Clock } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -10,24 +10,10 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {/* Brand */}
           <div className="space-y-4">
-            <img src={logo} alt="RJA Cuts" className="h-16 w-auto invert" />
+            <img src={logo} alt="RJA Cuts" className="h-16 w-auto" />
             <p className="text-muted-foreground text-sm leading-relaxed">
               The Look of a Gentleman. Premium grooming services in Cape Town since 2024.
             </p>
-            <div className="flex items-center gap-4">
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-              >
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 rounded-full bg-muted flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-            </div>
           </div>
 
           {/* Contact Info */}
@@ -51,11 +37,11 @@ const Footer = () => {
                 <span className="text-sm">Call for appointment</span>
               </a>
               <a
-                href="mailto:info@rjacuts.com"
+                href="mailto:Rogerandreas6@gmail.com"
                 className="flex items-center gap-3 text-muted-foreground hover:text-accent transition-colors"
               >
                 <Mail className="h-5 w-5 flex-shrink-0" />
-                <span className="text-sm">info@rjacuts.com</span>
+                <span className="text-sm">Rogerandreas6@gmail.com</span>
               </a>
             </div>
           </div>

@@ -4,7 +4,7 @@ import ServiceCard from "@/components/ServiceCard";
 import BookingModal from "@/components/BookingModal";
 import Gallery from "@/components/Gallery";
 import Footer from "@/components/Footer";
-import barberHero from "@/assets/barber-hero.jpeg";
+import barberHero from "@/assets/barber-hero.png";
 import { Scissors, Clock, MapPin, Star, ArrowDown, Home } from "lucide-react";
 
 interface Service {
