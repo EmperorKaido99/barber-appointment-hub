@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <g transform="rotate(-45, 16, 16)">
+    <!-- Clipper body -->
+    <rect x="8" y="10" width="16" height="14" rx="2" fill="#A84444"/>
+    <rect x="10" y="12" width="12" height="10" rx="1" fill="#1a1a2e"/>
+    <!-- Clipper blade teeth - animated position -->
+    <rect x="6" y="7" width="2" height="3" fill="#D4AF37"/>
+    <rect x="10" y="7" width="2" height="3" fill="#D4AF37"/>
+    <rect x="14" y="7" width="2" height="3" fill="#D4AF37"/>
+    <rect x="18" y="7" width="2" height="3" fill="#D4AF37"/>
+    <rect x="22" y="7" width="2" height="3" fill="#D4AF37"/>
+    <!-- Blade base -->
+    <rect x="6" y="9" width="20" height="2" fill="#D4AF37"/>
+  </g>
+</svg>

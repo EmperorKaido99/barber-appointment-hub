@@ -6,6 +6,7 @@ import Gallery from "@/components/Gallery";
 import Footer from "@/components/Footer";
 import barberHero from "@/assets/barber-hero.png";
 import { Scissors, Clock, MapPin, Star, ArrowDown, Home } from "lucide-react";
+import { useCuttingEffect } from "@/hooks/useCuttingEffect";
 
 interface Service {
   name: string;
@@ -52,10 +53,15 @@ const services: Service[] = [
 const Index = () => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
+  const { createParticles } = useCuttingEffect();
 
   const handleBookService = (service: Service) => {
     setSelectedService(service);
     setIsBookingOpen(true);
+  };
+
+  const handleHeroBookClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    createParticles(e as unknown as React.MouseEvent<HTMLButtonElement>);
   };
 
   return (
@@ -98,14 +104,15 @@ const Index = () => {
             <div className="flex flex-col sm:flex-row gap-4 mt-8 opacity-0 animate-fade-in-up stagger-4">
               <a
                 href="#services"
-                className="gradient-accent text-primary-foreground px-8 py-4 rounded-full font-semibold text-lg uppercase tracking-wide btn-glow transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2"
+                onClick={handleHeroBookClick}
+                className="relative gradient-accent text-primary-foreground px-8 py-4 rounded-full font-semibold text-lg uppercase tracking-wide btn-glow transition-all duration-300 hover:scale-105 active:scale-95 flex items-center justify-center gap-2 overflow-hidden cutting-effect"
               >
                 <Scissors className="h-5 w-5" />
-                Book Now
+                <span className="relative z-10">Book Now</span>
               </a>
               <a
                 href="#gallery"
-                className="glass-effect text-foreground px-8 py-4 rounded-full font-semibold text-lg uppercase tracking-wide transition-all duration-300 hover:bg-white/10 flex items-center justify-center gap-2"
+                className="glass-effect text-foreground px-8 py-4 rounded-full font-semibold text-lg uppercase tracking-wide transition-all duration-300 hover:bg-white/10 hover:scale-105 flex items-center justify-center gap-2"
               >
                 View Work
               </a>
