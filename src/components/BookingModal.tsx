@@ -18,10 +18,29 @@ interface BookingModalProps {
   service: Service | null;
 }
 
-const timeSlots = [
+// Saturday: 9am - 6pm
+const saturdayTimeSlots = [
   "09:00", "09:30", "10:00", "10:30", "11:00", "11:30",
-  "12:00", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00"
+  "12:00", "12:30", "13:00", "13:30", "14:00", "14:30", 
+  "15:00", "15:30", "16:00", "16:30", "17:00", "17:30"
 ];
+
+// Monday - Friday: 6pm - 7pm (evening only)
+const weekdayTimeSlots = ["18:00", "18:30"];
+
+const getTimeSlotsForDate = (date: Date | undefined): string[] => {
+  if (!date) return [];
+  const dayOfWeek = date.getDay();
+  // Saturday = 6
+  if (dayOfWeek === 6) {
+    return saturdayTimeSlots;
+  }
+  // Monday - Friday = 1-5
+  if (dayOfWeek >= 1 && dayOfWeek <= 5) {
+    return weekdayTimeSlots;
+  }
+  return [];
+};
 
 const BookingModal = ({ isOpen, onClose, service }: BookingModalProps) => {
   const [step, setStep] = useState(1);
@@ -142,7 +161,7 @@ const BookingModal = ({ isOpen, onClose, service }: BookingModalProps) => {
                     </p>
                   )}
                   <div className="grid grid-cols-4 gap-2 max-h-[240px] overflow-y-auto pr-2">
-                    {timeSlots.map((time) => (
+                    {getTimeSlotsForDate(selectedDate).map((time) => (
                       <button
                         key={time}
                         onClick={() => setSelectedTime(time)}
