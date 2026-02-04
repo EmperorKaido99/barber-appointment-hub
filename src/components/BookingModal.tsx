@@ -90,7 +90,7 @@ const BookingModal = ({ isOpen, onClose, service }: BookingModalProps) => {
 ✅ Please confirm!`;
 
     const encodedMessage = encodeURIComponent(message);
-    const whatsappNumber = "27728822013"; // South Africa format
+    const whatsappNumber = "27823025593"; // South Africa format
     
     window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
   };
