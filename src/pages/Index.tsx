@@ -28,7 +28,7 @@ const services: Service[] = [
   {
     name: "Boys Under 12yr",
     description: "Sharpening up the next generation of gentlemen.",
-    price: "R60",
+    price: "R80",
     duration: "25 min",
   },
   {
