@@ -50,6 +50,13 @@ const services: Service[] = [
     price: "R40",
     duration: "15 min",
   },
+  {
+    name: "🔥 Eid Mubaraak Special",
+    description: "Ultimate smoothness. Premium straight-razor finish. Limited time hot deal!",
+    price: "R120",
+    duration: "45 min",
+    isPopular: true,
+  },
 ];
 
 const Index = () => {
