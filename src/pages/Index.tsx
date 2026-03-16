@@ -36,7 +36,6 @@ const services: Service[] = [
     description: "The standard signature cut. Precise tapering and detailed finishing.",
     price: "R100",
     duration: "35 min",
-    isPopular: true,
   },
   {
     name: "Blade Cut",
