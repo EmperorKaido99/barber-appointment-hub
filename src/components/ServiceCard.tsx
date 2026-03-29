@@ -92,14 +92,14 @@ const ServiceCard = ({
       </div>
 
       {/* Features for popular */}
-      {isPopular && name.includes("Eid") ? (
+      {isPopular && name.includes("Easter") ? (
         <div className="mt-4 pt-4 border-t border-border/50 relative z-10 space-y-1">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Check className="h-4 w-4 text-accent" />
             <span>Premium straight-razor experience</span>
           </div>
           <p className="text-xs text-muted-foreground/70 italic mt-2">
-            T&C: Valid till 22/03/2026
+            T&C: Valid till 07/04/2026
           </p>
         </div>
       ) : isPopular ? (
