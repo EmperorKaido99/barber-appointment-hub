@@ -22,6 +22,9 @@ const ServiceCard = ({
 }: ServiceCardProps) => {
   const { createParticles } = useCuttingEffect();
 
+  // Check if Easter special is still active (valid till 07/04/2026)
+  const isEasterActive = name.includes("Easter") && new Date() <= new Date("2026-04-07T23:59:59");
+
   const handleBookClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     createParticles(e);
     // Small delay before opening modal for visual effect
@@ -36,7 +39,7 @@ const ServiceCard = ({
         isPopular
           ? "gradient-card border-2 border-primary/50 shadow-glow"
           : "bg-card border border-border hover:border-primary/30"
-      }`}
+      } ${isEasterActive ? "animate-red-glow" : ""}`}
       style={{ animationDelay: `${delay}ms` }}
     >
       {/* Shimmer effect on hover */}
