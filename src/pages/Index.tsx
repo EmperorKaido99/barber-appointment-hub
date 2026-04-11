@@ -49,13 +49,6 @@ const services: Service[] = [
     price: "R40",
     duration: "15 min",
   },
-  {
-    name: "🔥 Happy Easter Special",
-    description: "Ultimate smoothness. Premium straight-razor finish.",
-    price: "R100",
-    duration: "45 min",
-    isPopular: true,
-  },
 ];
 
 const Index = () => {
