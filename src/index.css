@@ -393,3 +393,19 @@
   animation: spark 0.4s ease-out forwards;
   pointer-events: none;
 }
+
+/* Red glow pulse for Easter Special */
+@keyframes red-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px 2px hsl(0 80% 50% / 0.4), 0 0 30px 5px hsl(0 80% 50% / 0.2);
+    border-color: hsl(0 80% 50% / 0.6);
+  }
+  50% {
+    box-shadow: 0 0 25px 8px hsl(0 80% 50% / 0.6), 0 0 50px 15px hsl(0 80% 50% / 0.3);
+    border-color: hsl(0 80% 50% / 0.9);
+  }
+}
+
+.animate-red-glow {
+  animation: red-glow-pulse 2s ease-in-out infinite, fade-in-up 0.6s ease-out forwards;
+}
