@@ -140,10 +140,16 @@ const Admin = () => {
               <p className="text-muted-foreground text-sm">Manage your bookings</p>
             </div>
           </div>
-          <Button onClick={fetchBookings} variant="outline" className="gap-2">
-            <RefreshCw className="h-4 w-4" />
-            Refresh
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button onClick={fetchBookings} variant="outline" className="gap-2">
+              <RefreshCw className="h-4 w-4" />
+              Refresh
+            </Button>
+            <Button onClick={handleLogout} variant="ghost" className="gap-2">
+              <LogOut className="h-4 w-4" />
+              Logout
+            </Button>
+          </div>
         </div>
 
         {/* Stats */}
