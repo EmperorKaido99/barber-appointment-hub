@@ -9,9 +9,10 @@ import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Calendar as CalendarIcon, Search, Check, X, MessageCircle, RefreshCw, Scissors } from "lucide-react";
+import { Calendar as CalendarIcon, Search, Check, X, MessageCircle, RefreshCw, Scissors, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import AdminLogin, { ADMIN_AUTH_KEY } from "@/components/AdminLogin";
 
 interface Booking {
   id: string;
@@ -41,10 +42,18 @@ const statusVariant = (status: string) => {
 };
 
 const Admin = () => {
+  const [authed, setAuthed] = useState<boolean>(
+    () => typeof window !== "undefined" && localStorage.getItem(ADMIN_AUTH_KEY) === "1"
+  );
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [filterDate, setFilterDate] = useState<Date | undefined>(undefined);
+
+  const handleLogout = () => {
+    localStorage.removeItem(ADMIN_AUTH_KEY);
+    setAuthed(false);
+  };
 
   const fetchBookings = async () => {
     setLoading(true);
@@ -62,8 +71,13 @@ const Admin = () => {
   };
 
   useEffect(() => {
-    fetchBookings();
-  }, []);
+    if (authed) fetchBookings();
+  }, [authed]);
+
+  if (!authed) {
+    return <AdminLogin onSuccess={() => setAuthed(true)} />;
+  }
+
 
   const filtered = useMemo(() => {
     return bookings.filter((b) => {
@@ -126,10 +140,16 @@ const Admin = () => {
               <p className="text-muted-foreground text-sm">Manage your bookings</p>
             </div>
           </div>
-          <Button onClick={fetchBookings} variant="outline" className="gap-2">
-            <RefreshCw className="h-4 w-4" />
-            Refresh
-          </Button>
+          <div className="flex items-center gap-2">
+            <Button onClick={fetchBookings} variant="outline" className="gap-2">
+              <RefreshCw className="h-4 w-4" />
+              Refresh
+            </Button>
+            <Button onClick={handleLogout} variant="ghost" className="gap-2">
+              <LogOut className="h-4 w-4" />
+              Logout
+            </Button>
+          </div>
         </div>
 
         {/* Stats */}
