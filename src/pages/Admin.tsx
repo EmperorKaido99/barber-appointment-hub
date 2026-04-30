@@ -71,8 +71,13 @@ const Admin = () => {
   };
 
   useEffect(() => {
-    fetchBookings();
-  }, []);
+    if (authed) fetchBookings();
+  }, [authed]);
+
+  if (!authed) {
+    return <AdminLogin onSuccess={() => setAuthed(true)} />;
+  }
+
 
   const filtered = useMemo(() => {
     return bookings.filter((b) => {
