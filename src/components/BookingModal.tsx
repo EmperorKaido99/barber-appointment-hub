@@ -72,11 +72,32 @@ const BookingModal = ({ isOpen, onClose, service }: BookingModalProps) => {
     setIsSuccess(true);
   };
 
-  const sendToWhatsApp = () => {
+  const sendToWhatsApp = async () => {
     if (!service || !selectedDate || !selectedTime) return;
-    
+
+    setIsSubmitting(true);
     const formattedDate = format(selectedDate, "EEEE, MMMM d, yyyy");
-    
+    const isoDate = format(selectedDate, "yyyy-MM-dd");
+
+    // Save booking to database
+    const { error } = await supabase.from("bookings").insert({
+      customer_name: formData.name,
+      customer_phone: formData.phone,
+      customer_email: formData.email,
+      service_name: service.name,
+      service_price: service.price,
+      appointment_date: isoDate,
+      appointment_time: selectedTime,
+      status: "pending",
+    });
+
+    setIsSubmitting(false);
+
+    if (error) {
+      toast.error("Could not save booking. Please try again.");
+      return;
+    }
+
     const message = `🔔 *NEW BOOKING REQUEST*
 
 👤 Customer: ${formData.name}
@@ -92,9 +113,10 @@ const BookingModal = ({ isOpen, onClose, service }: BookingModalProps) => {
 ✅ Please confirm!`;
 
     const encodedMessage = encodeURIComponent(message);
-    const whatsappNumber = "27823025593"; // South Africa format
-    
+    const whatsappNumber = "27823025593";
+
     window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+    setIsSuccess(true);
   };
 
   const handleClose = () => {
