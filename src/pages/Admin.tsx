@@ -42,10 +42,18 @@ const statusVariant = (status: string) => {
 };
 
 const Admin = () => {
+  const [authed, setAuthed] = useState<boolean>(
+    () => typeof window !== "undefined" && localStorage.getItem(ADMIN_AUTH_KEY) === "1"
+  );
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [filterDate, setFilterDate] = useState<Date | undefined>(undefined);
+
+  const handleLogout = () => {
+    localStorage.removeItem(ADMIN_AUTH_KEY);
+    setAuthed(false);
+  };
 
   const fetchBookings = async () => {
     setLoading(true);
