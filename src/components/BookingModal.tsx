@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ChevronLeft, ChevronRight, Clock, User, Phone, Mail, Check, MessageCircle } from "lucide-react";
 import { format } from "date-fns";
+import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
 
 interface Service {
   name: string;
@@ -70,11 +72,32 @@ const BookingModal = ({ isOpen, onClose, service }: BookingModalProps) => {
     setIsSuccess(true);
   };
 
-  const sendToWhatsApp = () => {
+  const sendToWhatsApp = async () => {
     if (!service || !selectedDate || !selectedTime) return;
-    
+
+    setIsSubmitting(true);
     const formattedDate = format(selectedDate, "EEEE, MMMM d, yyyy");
-    
+    const isoDate = format(selectedDate, "yyyy-MM-dd");
+
+    // Save booking to database
+    const { error } = await supabase.from("bookings").insert({
+      customer_name: formData.name,
+      customer_phone: formData.phone,
+      customer_email: formData.email,
+      service_name: service.name,
+      service_price: service.price,
+      appointment_date: isoDate,
+      appointment_time: selectedTime,
+      status: "pending",
+    });
+
+    setIsSubmitting(false);
+
+    if (error) {
+      toast.error("Could not save booking. Please try again.");
+      return;
+    }
+
     const message = `🔔 *NEW BOOKING REQUEST*
 
 👤 Customer: ${formData.name}
@@ -90,9 +113,10 @@ const BookingModal = ({ isOpen, onClose, service }: BookingModalProps) => {
 ✅ Please confirm!`;
 
     const encodedMessage = encodeURIComponent(message);
-    const whatsappNumber = "27823025593"; // South Africa format
-    
+    const whatsappNumber = "27823025593";
+
     window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+    setIsSuccess(true);
   };
 
   const handleClose = () => {
@@ -290,11 +314,11 @@ const BookingModal = ({ isOpen, onClose, service }: BookingModalProps) => {
                 ) : (
                   <button
                     onClick={sendToWhatsApp}
-                    disabled={!isStep3Valid}
+                    disabled={!isStep3Valid || isSubmitting}
                     className="bg-[#25D366] hover:bg-[#20bd5a] text-white px-6 py-2.5 rounded-full font-semibold text-sm uppercase tracking-wide transition-all duration-300 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center gap-2"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    Confirm Booking
+                    {isSubmitting ? "Saving..." : "Confirm Booking"}
                   </button>
                 )}
               </div>
