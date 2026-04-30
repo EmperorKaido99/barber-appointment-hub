@@ -314,11 +314,11 @@ const BookingModal = ({ isOpen, onClose, service }: BookingModalProps) => {
                 ) : (
                   <button
                     onClick={sendToWhatsApp}
-                    disabled={!isStep3Valid}
+                    disabled={!isStep3Valid || isSubmitting}
                     className="bg-[#25D366] hover:bg-[#20bd5a] text-white px-6 py-2.5 rounded-full font-semibold text-sm uppercase tracking-wide transition-all duration-300 hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 flex items-center gap-2"
                   >
                     <MessageCircle className="h-4 w-4" />
-                    Confirm Booking
+                    {isSubmitting ? "Saving..." : "Confirm Booking"}
                   </button>
                 )}
               </div>
