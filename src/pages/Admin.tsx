@@ -9,9 +9,10 @@ import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Calendar as CalendarIcon, Search, Check, X, MessageCircle, RefreshCw, Scissors } from "lucide-react";
+import { Calendar as CalendarIcon, Search, Check, X, MessageCircle, RefreshCw, Scissors, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import AdminLogin, { ADMIN_AUTH_KEY } from "@/components/AdminLogin";
 
 interface Booking {
   id: string;
