@@ -41,7 +41,7 @@ const Header = () => {
               className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
             >
               <Phone className="h-4 w-4" />
-              <span className="text-sm">Call Now</span>
+              <span className="text-sm">Call Now: 082 302 5593</span>
             </a>
             <a
               href="#services"
