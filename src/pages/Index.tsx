@@ -20,6 +20,13 @@ interface Service {
 
 const services: Service[] = [
   {
+    name: "Eid Mubaraak Special",
+    description: "Celebrate Eid with our premium blade cut at a special price. Ultimate smoothness, straight-razor finish.",
+    price: "R100",
+    duration: "45 min",
+    isPopular: true,
+  },
+  {
     name: "Pensioners",
     description: "Respectful grooming for our seniors. 9am-12pm only.",
     price: "R60",

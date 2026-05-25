@@ -24,6 +24,9 @@ const ServiceCard = ({
 
   // Check if Easter special is still active (valid till 07/04/2026)
   const isEasterActive = name.includes("Easter") && new Date() <= new Date("2026-04-07T23:59:59");
+  // Check if Eid special is still active (valid till 29/05/2026)
+  const isEidActive = name.includes("Eid") && new Date() <= new Date("2026-05-29T23:59:59");
+  const isSpecialGlow = isEasterActive || isEidActive;
 
   const handleBookClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     createParticles(e);
@@ -39,7 +42,7 @@ const ServiceCard = ({
         isPopular
           ? "gradient-card border-2 border-primary/50 shadow-glow"
           : "bg-card border border-border hover:border-primary/30"
-      } ${isEasterActive ? "animate-red-glow" : ""}`}
+      } ${isSpecialGlow ? "animate-red-glow" : ""}`}
       style={{ animationDelay: `${delay}ms` }}
     >
       {/* Shimmer effect on hover */}
@@ -95,14 +98,14 @@ const ServiceCard = ({
       </div>
 
       {/* Features for popular */}
-      {isPopular && name.includes("Easter") ? (
+      {isPopular && (isEasterActive || isEidActive) ? (
         <div className="mt-4 pt-4 border-t border-border/50 relative z-10 space-y-1">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Check className="h-4 w-4 text-accent" />
             <span>Premium straight-razor experience</span>
           </div>
           <p className="text-xs text-muted-foreground/70 italic mt-2">
-            T&C: Valid till 07/04/2026
+            T&C: Valid till {isEidActive ? "29/05/2026" : "07/04/2026"}
           </p>
         </div>
       ) : isPopular ? (
