@@ -24,6 +24,9 @@ const ServiceCard = ({
 
   // Check if Easter special is still active (valid till 07/04/2026)
   const isEasterActive = name.includes("Easter") && new Date() <= new Date("2026-04-07T23:59:59");
+  // Check if Eid special is still active (valid till 29/05/2026)
+  const isEidActive = name.includes("Eid") && new Date() <= new Date("2026-05-29T23:59:59");
+  const isSpecialGlow = isEasterActive || isEidActive;
 
   const handleBookClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     createParticles(e);
