@@ -42,7 +42,7 @@ const ServiceCard = ({
         isPopular
           ? "gradient-card border-2 border-primary/50 shadow-glow"
           : "bg-card border border-border hover:border-primary/30"
-      } ${isEasterActive ? "animate-red-glow" : ""}`}
+      } ${isSpecialGlow ? "animate-red-glow" : ""}`}
       style={{ animationDelay: `${delay}ms` }}
     >
       {/* Shimmer effect on hover */}
