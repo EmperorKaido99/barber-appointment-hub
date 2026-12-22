@@ -74,11 +74,6 @@ const Admin = () => {
     if (authed) fetchBookings();
   }, [authed]);
 
-  if (!authed) {
-    return <AdminLogin onSuccess={() => setAuthed(true)} />;
-  }
-
-
   const filtered = useMemo(() => {
     return bookings.filter((b) => {
       const matchesSearch = search
@@ -125,6 +120,10 @@ const Admin = () => {
     confirmed: bookings.filter((b) => b.status === "confirmed").length,
     cancelled: bookings.filter((b) => b.status === "cancelled").length,
   }), [bookings]);
+
+  if (!authed) {
+    return <AdminLogin onSuccess={() => setAuthed(true)} />;
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground p-4 md:p-8">
